@@ -10,7 +10,7 @@ In the latter half, we will introduce **graph database features** of Oracle Data
 * What is graph database
 * How to convert RDF data to property graph data
 
-In the tutorial, cloud instances are temporarily provided　to the attendees. For trying the hands-on material on your machine, please setup the environment following the [[Setup]] page.
+In the tutorial, cloud instances are temporarily provided to the attendees. For trying the hands-on material on your machine, please setup the environment following the [[Setup]] page.
 
 * [[Setup]]
 * [[Hands-on Part 1]]
