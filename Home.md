@@ -7,7 +7,7 @@ In the first half of this tutorial, the attendees will learn how to practically 
 In the latter half, we will introduce **graph database features** of Oracle Database 18c for showing the difference between RDF graph model and property graph model.
 
 * What is property graph model
-* What is graph database and graph query language
+* What is graph database
 * How to convert RDF data to property graph data
 
 During the tutorial, cloud instances are temporarily provided to the attendees. For trying the hands-on material on your machine, please setup the environment following the [[Setup]] page.
