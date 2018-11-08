@@ -4,7 +4,7 @@ In the first half of this tutorial, the attendees will learn how to practically 
 * How to run OWL inferences and custom rules
 * How to convert table data to RDF data using R2RML
 
-In the latter half, we will introduce **graph database features** of Oracle Database for showing the difference between RDF graph model and property graph model.
+In the latter half, we will introduce **graph database features** of Oracle Database 18c for showing the difference between RDF graph model and property graph model.
 
 * What is property graph model
 * What is graph database
