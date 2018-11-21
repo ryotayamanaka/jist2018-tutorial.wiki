@@ -78,3 +78,5 @@ Go to Connections tab and create a new database connection clicking "+" icon.
 * Hostname: <ip_address>
 * Port: 1521
 * Service Name: orclpdb1
+
+Connect the database.
