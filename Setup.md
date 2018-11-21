@@ -16,26 +16,31 @@ Install docker via apt.
     $ docker --version
     Docker version 18.06.1-ce, build e68fc7a
 
-### Get Oracle Dockerfile
-
-    $ mkdir oracle
-    $ cd oracle
-    $ git clone https://github.com/oracle/docker-images.git
-
 ### Get Scripts
 
 Pull this repository
 
     $ git clone https://github.com/ryotayamanaka/jist2018-tutorial.git
 
-### Oracle Database
+### Triplestore (Oracle Database)
+
+Get Dockerfile for building images for Oracle products.
+
+    $ mkdir oracle
+    $ cd oracle
+    $ git clone https://github.com/oracle/docker-images.git
+
+Download Oracle Database (linuxx64_12201_database.zip) from [here](https://www.oracle.com/technetwork/database/enterprise-edition/downloads/index.html), and put it in this directory.
+
+    $ mv linuxx64_12201_database.zip \
+      ~/oracle/docker-images/OracleDatabase/SingleInstance/dockerfiles/12.2.0.1/
 
 Build docker image (needs 4GB memory) for Oracle Database.
 
     $ cd ~/oracle/docker-images/OracleDatabase/SingleInstance/dockerfiles/
     $ bash buildDockerImage.sh -v 12.2.0.1 -e
 
-Run a docker container.
+Launch Oracle Database on a docker container.
 
     $ cd
     $ sudo docker run --name oracle-rdf \
@@ -43,9 +48,12 @@ Run a docker container.
       -v $PWD/jist2018-tutorial:/opt/jist2018-tutorial \
       oracle/database:12.2.0.1-ee
 
-Configure triplestore.
+Configure the database as a triplestore.
 
     $ docker exec -it oracle-rdf \
       sqlplus sys/Welcome1@ORCLPDB1 as sysdba \
       @/opt/jist2018-tutorial/scripts/setup.sql
+
+### SPARQL Endpoint (Fuseki)
+
 
