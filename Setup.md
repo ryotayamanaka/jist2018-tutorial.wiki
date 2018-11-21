@@ -55,7 +55,10 @@ Configure the database as a triplestore.
 
 ### SPARQL Endpoint (Fuseki)
 
-Download Oracle Support for Apache Jena and Fuseki (rdf_semantic_graph_support_for_12c_and_jena310_protege_5.0_2018_09_25.zip) from [here](https://www.oracle.com/technetwork/database-options/spatialandgraph/downloads/index-156999.html), and extract it.
+Download Oracle Support for Apache Jena and Fuseki (rdf_.._2018_09_25.zip) from [here](https://www.oracle.com/technetwork/database-options/spatialandgraph/downloads/index-156999.html), and extract it.
 
-    $ unzip oracle_support_..._25.zip -d fuseki
-
+    $ unzip rdf_.._2018_09_25.zip -d oracle-support
+    $ cd oracle-support/fuseki
+    $ vi config-oracle.ttl
+    .. SERVICE_NAME=orclpdb1
+    $ ./fuseki-server --config config-oracle.ttl --port 3030
