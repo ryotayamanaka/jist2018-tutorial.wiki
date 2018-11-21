@@ -66,4 +66,15 @@ Set database connection information and run Fuseki.
     .. SERVICE_NAME=orclpdb1
     $ ./fuseki-server --config config-oracle.ttl --port 3030
 
-Open web browser and go to http://localhost:3030 .
+Open web browser and go to http://localhost:3030.
+
+### SQL Client (SQL Developer)
+
+Download SQL Developer from [here](https://www.oracle.com/technetwork/developer-tools/sql-developer/downloads/index.html).
+
+Go to Connections tab and create a new database connection clicking "+" icon.
+* Connection Name: jist2018-tutorial
+* Username: rdfuser
+* Hostname: <ip_address>
+* Port: 1521
+* Service Name: orclpdb1
