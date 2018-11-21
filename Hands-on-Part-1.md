@@ -9,7 +9,7 @@ Launch Fuseki (SPARQL Endpoint).
 
 Open web browser and go to http://localhost:3030.
 
-Click **add data**, then **select files..** to select the Turtle file downloaded. Click **upload now** to upload the file.
+Click **add data**, then **select files..** to select the RDF file (.ttl) downloaded. Click **upload now** to upload the file.
 
 Go to query tab and try the following queries.
 
