@@ -18,7 +18,7 @@ Install docker via apt.
 
 ### Scripts
 
-Pull this repository
+Pull this git repository.
 
     $ git clone https://github.com/ryotayamanaka/jist2018-tutorial.git
 
@@ -58,7 +58,12 @@ Configure the database as a triplestore.
 Download Oracle Support for Apache Jena and Fuseki (rdf_.._2018_09_25.zip) from [here](https://www.oracle.com/technetwork/database-options/spatialandgraph/downloads/index-156999.html), and extract it.
 
     $ unzip rdf_.._2018_09_25.zip -d oracle-support
+
+Set database connection information and run Fuseki.
+
     $ cd oracle-support/fuseki
     $ vi config-oracle.ttl
     .. SERVICE_NAME=orclpdb1
     $ ./fuseki-server --config config-oracle.ttl --port 3030
+
+Open web browser and go to http://localhost:3030 .
