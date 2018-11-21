@@ -38,7 +38,7 @@ Build docker image (needs 4GB memory = EC2 t2.medium) for Oracle Database.
 Run a docker container.
 
     $ cd
-    $ sudo docker run --name oracle \
+    $ sudo docker run --name oracle-rdf \
       -p 1521:1521 -e ORACLE_PWD=Welcome1 \
       -v $PWD/jist2018-tutorial:/opt/jist2018-tutorial \
       oracle/database:12.2.0.1-ee
