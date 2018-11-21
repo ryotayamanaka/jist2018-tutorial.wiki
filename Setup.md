@@ -30,7 +30,7 @@ Pull this repository
 
 ### Oracle Database
 
-Build docker image (needs 4GB memory = EC2 t2.medium) for Oracle Database.
+Build docker image (needs 4GB memory) for Oracle Database.
 
     $ cd ~/oracle/docker-images/OracleDatabase/SingleInstance/dockerfiles/
     $ bash buildDockerImage.sh -v 12.2.0.1 -e
