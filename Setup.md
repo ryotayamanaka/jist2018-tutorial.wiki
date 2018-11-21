@@ -1,6 +1,6 @@
 This procedure is tested on Ubuntu 18.04, but you can follow this in other OS environments, as long as Docker is installed.
 
-### Install Docker
+### Docker
 
 Add the OS user to docker group and login again to the console.
 
@@ -16,7 +16,7 @@ Install docker via apt.
     $ docker --version
     Docker version 18.06.1-ce, build e68fc7a
 
-### Get Scripts
+### Scripts
 
 Pull this repository
 
@@ -42,8 +42,7 @@ Build docker image (needs 4GB memory) for Oracle Database.
 
 Launch Oracle Database on a docker container.
 
-    $ cd
-    $ sudo docker run --name oracle-rdf \
+    $ docker run --name oracle-rdf \
       -p 1521:1521 -e ORACLE_PWD=Welcome1 \
       -v $PWD/jist2018-tutorial:/opt/jist2018-tutorial \
       oracle/database:12.2.0.1-ee
@@ -56,4 +55,7 @@ Configure the database as a triplestore.
 
 ### SPARQL Endpoint (Fuseki)
 
+Download Oracle Support for Apache Jena and Fuseki (rdf_semantic_graph_support_for_12c_and_jena310_protege_5.0_2018_09_25.zip) from [here](https://www.oracle.com/technetwork/database-options/spatialandgraph/downloads/index-156999.html), and extract it.
+
+    $ unzip oracle_support_..._25.zip -d fuseki
 
