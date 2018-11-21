@@ -45,7 +45,7 @@ Run a docker container.
 
 Configure triplestore.
 
-    $ docker exec -it oracle \
+    $ docker exec -it oracle-rdf \
       sqlplus sys/Welcome1@ORCLPDB1 as sysdba \
       @/opt/jist2018-tutorial/scripts/setup.sql
 
