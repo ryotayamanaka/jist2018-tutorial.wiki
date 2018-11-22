@@ -29,8 +29,12 @@ LIMIT 25
 
 ### R2RML
 
+[R2RML](https://www.w3.org/TR/r2rml/) is a W3C standard to define mappings to generate RDF data from table format data in relational databases.
+
 ![screen shot 2018-11-22 at 18 19 39](https://user-images.githubusercontent.com/4862919/48893228-34471400-ee83-11e8-8ba3-b687fb8a2df0.jpg)
 
 ### RDF View
+
+When the data source is managed by relational database, it is common to generate RDF data from table data and ** store it again into triplestore** to build SPARQL endpoint. On the other hand, using RDF View function, SPARQL queries are converted into SQL(s) and executed on relational database, so that we don't need to maintain two duplicated datasets (table format dataset and RDF dataset).
 
 ![screen shot 2018-11-22 at 18 13 49](https://user-images.githubusercontent.com/4862919/48892965-95bab300-ee82-11e8-9bd3-06df0ee00eb1.jpg)
