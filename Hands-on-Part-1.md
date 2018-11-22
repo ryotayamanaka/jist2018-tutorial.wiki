@@ -35,6 +35,6 @@ LIMIT 25
 
 ### RDF View
 
-When the data source is managed by relational database, it is common to generate RDF data from table data and ** store it again into triplestore** to build SPARQL endpoint. On the other hand, using RDF View function, SPARQL queries are converted into SQL(s) and executed on relational database, so that we don't need to maintain two duplicated datasets (table format dataset and RDF dataset).
+When the data source is managed by relational database, it is common to generate RDF data from table data and **store it again into triplestore** to build SPARQL endpoint. On the other hand, using RDF View function, SPARQL queries are converted into SQL(s) and **executed on relational database**, so that we don't need to maintain two duplicated datasets (table format dataset and RDF dataset).
 
 ![screen shot 2018-11-22 at 18 13 49](https://user-images.githubusercontent.com/4862919/48892965-95bab300-ee82-11e8-9bd3-06df0ee00eb1.jpg)
