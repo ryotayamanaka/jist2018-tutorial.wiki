@@ -9,19 +9,19 @@ Launch Fuseki (SPARQL Endpoint).
     $ cd oracle-support/fuseki
     $ ./fuseki-server --config config-oracle.ttl --port 3030
 
-Open web browser and go to http://localhost:3030.
+Upload RDF data to the triplestore.
 
-Click **add data**, then **select files..** to select the RDF file (.ttl) downloaded. Click **upload now** to upload the file.
+* Open web browser and go to http://localhost:3030.
+* add data > select files.. (select the RDF file downloaded)
+* upload now
 
 Go to query tab and try the following queries.
 
-```
-SELECT ?subject ?predicate ?object
-WHERE {
-  <http://openflights.org/resource/route/id/35827> ?predicate ?object
-}
-LIMIT 25
-```
+    SELECT ?subject ?predicate ?object
+    WHERE {
+      <http://openflights.org/resource/route/id/35827> ?predicate ?object
+    }
+    LIMIT 25
 
 ### Inference Rules
 
@@ -54,6 +54,7 @@ Create an entailment.
 
 Include the entailment into search scope.
 
+* Open SQL Developer
 * Connections > rdfuser > RDF Semantic Graph > Models > TEST_MODEL
 * Right click > Open
 * Click the search icon for Rulebases
@@ -71,6 +72,16 @@ Search for the new triples.
 [R2RML](https://www.w3.org/TR/r2rml/) is a W3C standard to define mappings to generate RDF data from table format data in relational databases.
 
 ![screen shot 2018-11-22 at 18 19 39](https://user-images.githubusercontent.com/4862919/48893228-34471400-ee83-11e8-8ba3-b687fb8a2df0.jpg)
+
+Check original data in table format.
+
+* Open SQL Developer
+* Connections > rdfuser > Tables
+* Click the following table names and see Data tab
+    * AIRLINES
+    * AIRPORTS
+    * PLANES: Note that this table does not have ID column but IATA is actual id
+    * ROUTES: Note that the values of EQUIPMENT column are space separated codes
 
 ### RDF View
 
