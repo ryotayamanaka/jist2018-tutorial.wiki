@@ -38,10 +38,10 @@ Create a rule.
 * Connections > rdfuser > RDF Semantic Graph > Rulebases > OPENFLIGHTS
 * Right click > Add Rule...
     * Rule name: has_flilght_to
-    * Antecedents: 
-    * Filter:
-    * Consequents:
-    * Base Alias: 
+    * Antecedents: (?r rdf:type :Route)(?r :source_airport ?s)(?r :destination_airport ?d)
+    * Filter: -
+    * Consequents: (?s :has_flight_to ?d)
+    * Base Alias: http://openflights.org/
 
 Create an entailment.
 
@@ -60,7 +60,7 @@ Include the entailment into search scope.
 * Click the search icon for Rulebases
     * Include OPENFLIGHTS > OK
 
-Search for the new triples.
+Search for the triples generated.
 
     SELECT ?s ?o 
     WHERE 
