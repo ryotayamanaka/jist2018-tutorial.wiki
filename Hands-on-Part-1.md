@@ -27,15 +27,15 @@ LIMIT 25
 
 Create a rulebase (a set of inference rules).
 
-* Go to SQL Developer
-* Connections > RDF Semantic Graph > Rulebases
+* Open SQL Developer
+* Connections > rdfuser > RDF Semantic Graph > Rulebases
 * Right click > Create Rulebase...
     * Rulebase name: openflights
 
 Create a rule.
 
-* Go to SQL Developer
-* Connections > RDF Semantic Graph > Rulebases > OPENFLIGHTS
+* Open SQL Developer
+* Connections > rdfuser > RDF Semantic Graph > Rulebases > OPENFLIGHTS
 * Right click > Add Rule...
     * Rule name: has_flilght_to
     * Antecedents: 
@@ -45,9 +45,26 @@ Create a rule.
 
 Create an entailment.
 
+* Open SQL Developer
+* Connections > rdfuser > RDF Semantic Graph > Entailments
+* Right click > Create Entailment...
+    * Models tab: TEST_MODEL (search and double click)
+    * Rulebases tab: OPENFLIGHTS (search and double click)
+    * Apply
 
+Include the entailment into search scope.
 
+* Connections > rdfuser > RDF Semantic Graph > Models > TEST_MODEL
+* Right click > Open
+* Click the search icon for Rulebases
+    * Include OPENFLIGHTS > OK
 
+Search for the new triples.
+
+    SELECT ?s ?o 
+    WHERE 
+      { ?s <http://openflights.org/has_flight_to> ?o } 
+    LIMIT 1000
 
 ### R2RML
 
