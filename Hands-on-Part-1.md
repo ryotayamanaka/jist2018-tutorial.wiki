@@ -25,15 +25,23 @@ LIMIT 25
 
 ### Inference Rules
 
-Create a rulebase. This is a set of inference rules.
+Create a rulebase (a set of inference rules).
 
 * Go to SQL Developer
 * Connections > RDF Semantic Graph > Rulebases
-* Right Click > Create Rulebase
-* Rulebase name: openflights
+* Right click > Create Rulebase...
+    * Rulebase name: openflights
 
 Create a rule.
 
+* Go to SQL Developer
+* Connections > RDF Semantic Graph > Rulebases > OPENFLIGHTS
+* Right click > Add Rule...
+    * Rule name: has_flilght_to
+    * Antecedents: 
+    * Filter:
+    * Consequents:
+    * Base Alias: 
 
 Create an entailment.
 
