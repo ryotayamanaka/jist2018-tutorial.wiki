@@ -1,6 +1,6 @@
 [[Home]]
 
-### Triplestore
+## Triplestore
 
 Download sample RDF data from [here]().
 
@@ -31,7 +31,7 @@ Go to query tab and try the following queries.
     }
     LIMIT 1000
 
-### Inference Rules
+## Inference Rules
 
 Create a rulebase (a set of inference rules).
 
@@ -95,7 +95,7 @@ Using the new predicate, we can find the relationship between source airports an
     }
     LIMIT 1000
 
-### R2RML
+## R2RML
 
 [R2RML](https://www.w3.org/TR/r2rml/) is a W3C standard to define mappings to generate RDF data from table format data in relational databases.
 
@@ -157,7 +157,7 @@ Here, route table and airline table are joined with airline_id columns, and an o
         ]
       ] ;
 
-### RDF View
+## RDF View
 
 When the data source is managed by relational database, it is common to generate RDF data from table data and **store it again into triplestore** to build SPARQL endpoint. On the other hand, using RDF View function, SPARQL queries are converted into SQL(s) and **executed on relational database**, so that we don't need to maintain two duplicated datasets (table format dataset and RDF dataset).
 
