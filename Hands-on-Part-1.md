@@ -17,11 +17,19 @@ Upload RDF data to the triplestore.
 
 Go to query tab and try the following queries.
 
-    SELECT ?subject ?predicate ?object
+    PREFIX  rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX   of: <http://openflights.org/>
+
+    SELECT ?a ?sa ?da ?e
     WHERE {
-      <http://openflights.org/resource/route/id/35827> ?predicate ?object
+      ?r rdf:type of:Route
+    . ?r of:airline [ rdfs:label ?a ]
+    . ?r of:source_airport [ of:city "Osaka" ; rdfs:label ?sa ]
+    . ?r of:destination_airport [ rdfs:label ?da ]
+    . ?r of:primary_equipment [ rdfs:label ?e ]
     }
-    LIMIT 25
+    LIMIT 1000
 
 ### Inference Rules
 
@@ -62,9 +70,29 @@ Include the entailment into search scope.
 
 Search for the triples generated.
 
-    SELECT ?s ?o 
-    WHERE 
-      { ?s <http://openflights.org/has_flight_to> ?o } 
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX   of: <http://openflights.org/>
+
+    SELECT ?sa ?p ?da
+    WHERE {
+      ?s ?p ?d
+    . ?s of:has_flight_to ?d
+    . ?s rdfs:label ?sa
+    . ?d rdfs:label ?da
+    }
+    LIMIT 1000
+
+Using the new predicate, we can find the relationship between source airports and destination airport without route resources, but we can't retrieve the information associated to route resources (airline, equipment, etc.) in this case.
+
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX   of: <http://openflights.org/>
+
+    SELECT ?sa ?da
+    WHERE {
+      ?s of:has_flight_to ?d
+    . ?s of:city "Osaka" ; rdfs:label ?sa
+    . ?d rdfs:label ?da
+    }
     LIMIT 1000
 
 ### R2RML
@@ -73,18 +101,94 @@ Search for the triples generated.
 
 ![screen shot 2018-11-22 at 18 19 39](https://user-images.githubusercontent.com/4862919/48893228-34471400-ee83-11e8-8ba3-b687fb8a2df0.jpg)
 
-Check original data in table format.
+The dataset is loaded into relational database (in table format).
 
 * Open SQL Developer
 * Connections > rdfuser > Tables
 * Click the following table names and see Data tab
     * AIRLINES
     * AIRPORTS
-    * PLANES: Note that this table does not have ID column but IATA is actual id
-    * ROUTES: Note that the values of EQUIPMENT column are space separated codes
+    * PLANES (Note: this table does not have ID column but IATA is actual ID)
+    * ROUTES (Note: EQUIPMENT column has space-separated multiple values)
+
+The sample of R2RML mapping is here: [r2rml.ttl](https://github.com/ryotayamanaka/jist2018-tutorial/blob/master/scripts/r2rml/r2rml.ttl)
+
+For defining Airline type resources, "airlines" table is referred.
+
+    <#Airline>
+      rr:logicalTable [ rr:tableName "airlines" ] ;
+
+The URI of the subject is like below. rr:class also generates triples with rdf:type predicate.
+
+      rr:subjectMap [
+        rr:template "http://openflights.org/Airline/{airline_id}" ;
+        rr:class of:Airline ;
+      ] ;
+
+Using "name" column value, triples with rdfs:label are also generated. Other data properties are also defined as well.
+
+      rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ] ;
+      ] ;
+
+For Route resources, a view RouteView is defined to add PRIMARY_EQUIPMENT column.
+
+    <#Route>
+      rr:logicalTable <#RouteView> ;
+
+The first equipment value (3 letters code) is assumed to be a primary equipment here.
+
+    <#RouteView>
+      rr:sqlQuery """
+        SELECT
+          routes.*
+        , SUBSTR(equipment, 1, 3) primary_equipment
+        FROM routes
+      """ .
+
+Here, route table and airline table are joined with airline_id columns, and an object property is defined.
+
+      rr:predicateObjectMap [
+        rr:predicate of:airline ;
+        rr:objectMap [
+          rr:parentTriplesMap <#Airline> ;
+          rr:joinCondition [ rr:child "airline_id"; rr:parent "airline_id" ]
+        ]
+      ] ;
 
 ### RDF View
 
 When the data source is managed by relational database, it is common to generate RDF data from table data and **store it again into triplestore** to build SPARQL endpoint. On the other hand, using RDF View function, SPARQL queries are converted into SQL(s) and **executed on relational database**, so that we don't need to maintain two duplicated datasets (table format dataset and RDF dataset).
 
 ![screen shot 2018-11-22 at 18 13 49](https://user-images.githubusercontent.com/4862919/48892965-95bab300-ee82-11e8-9bd3-06df0ee00eb1.jpg)
+
+Create a RDF View with the R2RML mapping above.
+
+* Open SQL Developer
+* Connections > rdfuser > RDF Semantic Graph > RDF Views
+* Right click > R2RML Editor...
+* Directory icon > Choose R2RML mapping file (r2rml.nt)
+* Enter view name as "openflights" > Click "Commit Mapping To"
+
+Issue SPARQL queries against the RDF View.
+
+* Open SQL Developer
+* Connections > rdfuser > RDF Semantic Graph > RDF Views > OPENFLIGHTS
+* Right click > Open
+
+Try the same SPARQL query as before.
+
+    PREFIX  rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX   of: <http://openflights.org/>
+
+    SELECT ?a ?sa ?da ?e
+    WHERE {
+      ?r rdf:type of:Route
+    . ?r of:airline [ rdfs:label ?a ]
+    . ?r of:source_airport [ of:city "Osaka" ; rdfs:label ?sa ]
+    . ?r of:destination_airport [ rdfs:label ?da ]
+    . ?r of:primary_equipment [ rdfs:label ?e ]
+    }
+    LIMIT 1000
