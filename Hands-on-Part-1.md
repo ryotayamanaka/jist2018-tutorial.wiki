@@ -4,13 +4,13 @@ The typical workflow to build SPARQL endpoint from existing table format
 datasets is as below.
 
     Table Data
-     |  [R2RML mapping]
+     |               [R2RML mapping]
     RDF Data
-     |  [load (or using RDF View)]
+     |               [load (or using RDF View)]
     Triplestore
-     |  [run inference rules]
+     |               [run inference rules]
     Enriched Dataset
-     |  [deploy]
+     |               [deploy]
     SPARQL Endpoint
 
 In this tutorial, key methods are explained in the following order.
