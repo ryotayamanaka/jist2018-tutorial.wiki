@@ -4,8 +4,6 @@ The following procedure is tested on Ubuntu 18.04,
 but you can follow this in other OS environments,
 as long as Docker is installed.
 
-
-
 ## Docker
 
 Add the OS user to docker group and login again to the console.
@@ -78,6 +76,10 @@ Download Oracle Support for Apache Jena and Fuseki (rdf_.._2018_09_25.zip) from 
 Set database connection information and run Fuseki.
 
     $ cd tools/fuseki
+    $ vi run/shiro.ini
+    #/$/** = localhostFilter
+    /$/server = anon
+    $/** = localhostFilter
     $ vi config-oracle.ttl
     .. SERVICE_NAME=orclpdb1
     $ ./fuseki-server --config config-oracle.ttl --port 3030
@@ -111,6 +113,8 @@ Create a script to launch necessary tools.
     
     docker start oracle-rdf
 
+    sleep 120
+
     cd ~/tools/fuseki/
     ./fuseki-server --config config-oracle.ttl --port 3030 &
 
@@ -134,7 +138,6 @@ Add this script as a service.
 Enable auto start.
 
     $ sudo systemctl enable jist
-
 
 ## SQL Client (SQL Developer)
 
