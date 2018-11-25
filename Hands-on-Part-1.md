@@ -22,7 +22,7 @@ In this tutorial, key methods are explained in the following order.
 
 ## SPARQL Endpoint
 
-Download a sample RDF data file from [here](http://icgc.link/repository/others/openflights.nt.zip).
+Download a sample RDF data file from [here](http://icgc.link/repository/others/openflights.nt.zip) and unzip.
 This dataset is about airports and airline routes between the airports,
 and the original data is from [openflights.org](https://openflights.org/data.html).
 
