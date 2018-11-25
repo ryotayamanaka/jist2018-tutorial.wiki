@@ -1,13 +1,11 @@
-[[Home]]
+[[Home]] >
+
+In this part,
+
 
 ## Triplestore
 
-Download sample RDF data from [here]().
-
-Launch Fuseki (SPARQL Endpoint).
-
-    $ cd oracle-support/fuseki
-    $ ./fuseki-server --config config-oracle.ttl --port 3030
+Download sample RDF data from [here](openflights.nt.zip).
 
 Upload RDF data to the triplestore.
 
