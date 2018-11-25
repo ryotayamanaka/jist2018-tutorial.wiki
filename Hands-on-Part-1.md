@@ -3,17 +3,24 @@
 In this part,
 
 
-## Triplestore
+## SPARQL Endpoint
 
-Download sample RDF data from [here](openflights.nt.zip).
+Download a sample RDF data file from [here](http://icgc.link/repository/others/openflights.nt.zip).
+This dataset is about airports and airline routes between the airports,
+and the original data is from [openflights.org](https://openflights.org/data.html).
 
-Upload RDF data to the triplestore.
+The data schema is like this drawing.
 
-* Open web browser and go to http://localhost:3030.
+![screen shot 2018-11-26 at 01 51 51](https://user-images.githubusercontent.com/4862919/48981842-e437ae00-f11d-11e8-957b-dd4813f03b40.jpg)
+
+
+Let's upload this RDF data to the triplestore via its endpoint.
+
+* Open web browser and go to http://<ip_address>:3030.
 * add data > select files.. (select the RDF file downloaded)
 * upload now
 
-Go to query tab and try the following queries.
+Go to "query" tab and try the following queries.
 
     PREFIX  rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
     PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
