@@ -76,12 +76,15 @@ Download Oracle Support for Apache Jena and Fuseki (rdf_.._2018_09_25.zip) from 
 Set database connection information and run Fuseki.
 
     $ cd tools/fuseki
+
     $ vi run/shiro.ini
     #/$/** = localhostFilter
     /$/server = anon
     $/** = localhostFilter
+    
     $ vi config-oracle.ttl
     .. SERVICE_NAME=orclpdb1
+
     $ ./fuseki-server --config config-oracle.ttl --port 3030
 
 Open web browser and go to http://<ip_address>:3030.
