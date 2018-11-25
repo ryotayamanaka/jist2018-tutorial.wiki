@@ -146,6 +146,8 @@ Enable auto start.
 
 Download SQL Developer from [here](https://www.oracle.com/technetwork/developer-tools/sql-developer/downloads/index.html).
 
+If you are Windows 64-bit user, please download "Windows 64-bit with JDK 8 included". If you are Mac or Linux user, please make sure that JDK 8 is installed.
+
 Go to Connections tab and create a new database connection clicking "+" icon.
 * Connection Name: rdfuser
 * Username: rdfuser
