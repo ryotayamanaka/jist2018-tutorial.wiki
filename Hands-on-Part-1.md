@@ -241,3 +241,5 @@ Try the same SPARQL query as before.
     . ?r of:primary_equipment [ rdfs:label ?e ]
     }
     LIMIT 1000
+
+This SPARQL query is converted to SQL(s) and executed against relational tables.
