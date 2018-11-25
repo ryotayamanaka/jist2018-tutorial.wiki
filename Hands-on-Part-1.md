@@ -101,7 +101,7 @@ Using the new predicate, we can find the relationship between source airports an
 
 ![screen shot 2018-11-22 at 18 19 39](https://user-images.githubusercontent.com/4862919/48893228-34471400-ee83-11e8-8ba3-b687fb8a2df0.jpg)
 
-The dataset is loaded into relational database (in table format).
+The dataset is already loaded into relational database. Let's check the tables.
 
 * Open SQL Developer
 * Connections > rdfuser > Tables
@@ -110,6 +110,8 @@ The dataset is loaded into relational database (in table format).
     * AIRPORTS
     * PLANES (Note: this table does not have ID column but IATA is actual ID)
     * ROUTES (Note: EQUIPMENT column has space-separated multiple values)
+
+![screen shot 2018-11-25 at 21 10 16](https://user-images.githubusercontent.com/4862919/48978891-4a103f80-f0f6-11e8-9ab9-ac75805d4115.jpg)
 
 The sample of R2RML mapping is here: [r2rml.ttl](https://github.com/ryotayamanaka/jist2018-tutorial/blob/master/scripts/r2rml/r2rml.ttl)
 
