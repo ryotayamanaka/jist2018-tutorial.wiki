@@ -219,6 +219,9 @@ Create a RDF View with the R2RML mapping above.
 * Right click > R2RML Editor...
 * Directory icon > Choose R2RML mapping file ([r2rml.nt](https://raw.githubusercontent.com/ryotayamanaka/jist2018-tutorial/master/scripts/r2rml/r2rml.nt))
 * Enter view name as "openflights" > Click "Commit Mapping To"
+* Yes, for confirming to create a view.
+
+![screen shot 2018-11-26 at 04 16 05](https://user-images.githubusercontent.com/4862919/48983442-2965db00-f132-11e8-958d-200214c361e1.jpg)
 
 Issue SPARQL queries against the RDF View.
 
