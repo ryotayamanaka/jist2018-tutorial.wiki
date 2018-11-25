@@ -4,7 +4,7 @@ The typical workflow to build SPARQL endpoint from existing table format
 datasets is as below.
 
     Table Data
-     |               [apply R2RML mapping]
+     |               [R2RML mapping]
     RDF Data
      |               [load (or using RDF View)]
     Triplestore
@@ -22,7 +22,7 @@ In this tutorial, key methods are explained in the following order.
 
 ## SPARQL Endpoint
 
-Download a sample RDF data file from [here](http://icgc.link/repository/others/openflights.nt.zip) and unzip.
+Download a sample RDF data file from [here](http://icgc.link/repository/others/openflights.nt.zip).
 This dataset is about airports and airline routes between the airports,
 and the original data is from [openflights.org](https://openflights.org/data.html).
 
@@ -45,7 +45,7 @@ Go to "query" tab and try the following queries.
     SELECT ?a ?sa ?da ?e
     WHERE {
       ?r rdf:type of:Route
-    . ?r of:airline [ rdfs:label ?a ; country "Japan" ]
+    . ?r of:airline [ rdfs:label ?a ; of:country "Japan" ]
     . ?r of:source_airport [ of:city "Osaka" ; rdfs:label ?sa ]
     . ?r of:destination_airport [ rdfs:label ?da ]
     . ?r of:primary_equipment [ rdfs:label ?e ]
@@ -56,10 +56,12 @@ To connect directly to the database behind the SPARQL endpoint,
 we can use SQL clients such as SQL Developer.
 
 * Open SQL Developer
-* Connections > rdfuser > RDF Semantic Graph
+* Connections > rdfuser > RDF Semantic Graph > Models > Regular Models > TEST_MODEL
 * Right click > Open
 
 Run the same query.
+
+![screen shot 2018-11-26 at 04 00 19](https://user-images.githubusercontent.com/4862919/48983254-d12dd980-f12f-11e8-8ed1-30c0a1cbf3d6.jpg)
 
 ## Inference Rules
 
