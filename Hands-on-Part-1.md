@@ -33,7 +33,7 @@ Go to query tab and try the following queries.
 
 ## Inference Rules
 
-![screen shot 2018-11-25 at 21 17 22](https://user-images.githubusercontent.com/4862919/48978945-27caf180-f0f7-11e8-9c8a-225de1a1ca83.jpg)
+![screen shot 2018-11-25 at 21 19 26](https://user-images.githubusercontent.com/4862919/48978963-71b3d780-f0f7-11e8-830d-964e0037d896.jpg)
 
 Create a rulebase (a set of inference rules).
 
