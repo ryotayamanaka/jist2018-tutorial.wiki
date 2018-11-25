@@ -45,7 +45,7 @@ Go to "query" tab and try the following queries.
     SELECT ?a ?sa ?da ?e
     WHERE {
       ?r rdf:type of:Route
-    . ?r of:airline [ rdfs:label ?a ]
+    . ?r of:airline [ rdfs:label ?a ; country "Japan" ]
     . ?r of:source_airport [ of:city "Osaka" ; rdfs:label ?sa ]
     . ?r of:destination_airport [ rdfs:label ?da ]
     . ?r of:primary_equipment [ rdfs:label ?e ]
