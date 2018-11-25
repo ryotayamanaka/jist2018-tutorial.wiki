@@ -1,7 +1,24 @@
 [[Home]] >
 
-In this part,
+The typical workflow to build SPARQL endpoint from existing table format 
+datasets is as below.
 
+    Table Data
+     |  [R2RML mapping]
+    RDF Data
+     |  [load (or using RDF View)]
+    Triplestore
+     |  [run inference rules]
+    Enriched Dataset
+     |  [deploy]
+    SPARQL Endpoint
+
+In this tutorial, key methods are explained in the following order.
+
+* SPARQL Endpoint
+* Inference rules
+* R2RML Mapping
+* RDF View
 
 ## SPARQL Endpoint
 
@@ -12,7 +29,6 @@ and the original data is from [openflights.org](https://openflights.org/data.htm
 The data schema is like this drawing.
 
 ![screen shot 2018-11-26 at 01 51 51](https://user-images.githubusercontent.com/4862919/48981842-e437ae00-f11d-11e8-957b-dd4813f03b40.jpg)
-
 
 Let's upload this RDF data to the triplestore via its endpoint.
 
@@ -35,6 +51,15 @@ Go to "query" tab and try the following queries.
     . ?r of:primary_equipment [ rdfs:label ?e ]
     }
     LIMIT 1000
+
+To connect directly to the database behind the SPARQL endpoint,
+we can use SQL clients such as SQL Developer.
+
+* Open SQL Developer
+* Connections > rdfuser > RDF Semantic Graph
+* Right click > Open
+
+Run the same query.
 
 ## Inference Rules
 
@@ -102,7 +127,7 @@ Using the new predicate, we can find the relationship between source airports an
     }
     LIMIT 1000
 
-## R2RML
+## R2RML Mapping
 
 [R2RML](https://www.w3.org/TR/r2rml/) is a W3C standard to define mappings to generate RDF data from table format data in relational databases.
 
