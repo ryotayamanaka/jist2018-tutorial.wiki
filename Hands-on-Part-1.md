@@ -85,6 +85,8 @@ Create a rule.
     * Consequents: (?s :has_flight_to ?d)
     * Base Alias: http://openflights.org/
 
+![screen shot 2018-11-26 at 04 04 47](https://user-images.githubusercontent.com/4862919/48983307-7d6fc000-f130-11e8-824c-8241ad4aeacc.jpg)
+
 Create an entailment.
 
 * Open SQL Developer
@@ -101,6 +103,8 @@ Include the entailment into search scope.
 * Right click > Open
 * Click the search icon for Rulebases
     * Include OPENFLIGHTS > OK
+
+![screen shot 2018-11-26 at 04 07 44](https://user-images.githubusercontent.com/4862919/48983340-de979380-f130-11e8-9d66-aefaaacfaa01.jpg)
 
 Search for the triples generated.
 
@@ -213,7 +217,7 @@ Create a RDF View with the R2RML mapping above.
 * Open SQL Developer
 * Connections > rdfuser > RDF Semantic Graph > RDF Views
 * Right click > R2RML Editor...
-* Directory icon > Choose R2RML mapping file (r2rml.nt)
+* Directory icon > Choose R2RML mapping file ([r2rml.nt](https://raw.githubusercontent.com/ryotayamanaka/jist2018-tutorial/master/scripts/r2rml/r2rml.nt))
 * Enter view name as "openflights" > Click "Commit Mapping To"
 
 Issue SPARQL queries against the RDF View.
