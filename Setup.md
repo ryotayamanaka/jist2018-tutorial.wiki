@@ -1,8 +1,12 @@
-[[Home]]
+[[Home]] >
 
-This procedure is tested on Ubuntu 18.04, but you can follow this in other OS environments, as long as Docker is installed.
+The following procedure is tested on Ubuntu 18.04,
+but you can follow this in other OS environments,
+as long as Docker is installed.
 
-### Docker
+
+
+## Docker
 
 Add the OS user to docker group and login again to the console.
 
@@ -18,13 +22,17 @@ Install docker via apt.
     $ docker --version
     Docker version 18.06.1-ce, build e68fc7a
 
-### Scripts
+Configure Docker to start on boot.
+
+    $ sudo systemctl enable docker
+
+## Tutorial Scripts
 
 Pull this git repository.
 
     $ git clone https://github.com/ryotayamanaka/jist2018-tutorial.git
 
-### Triplestore (Oracle Database)
+## Triplestore (Oracle Database)
 
 Get Dockerfile for building images for Oracle products.
 
@@ -44,10 +52,15 @@ Build docker image (needs 4GB memory) for Oracle Database.
 
 Launch Oracle Database on a docker container.
 
+    $ cd
     $ docker run --name oracle-rdf \
       -p 1521:1521 -e ORACLE_PWD=Welcome1 \
       -v $PWD/jist2018-tutorial:/opt/jist2018-tutorial \
       oracle/database:12.2.0.1-ee
+
+Ctl+C to exit and start it again.
+
+    $ docker start oracle-rdf
 
 Configure the database as a triplestore.
 
@@ -55,22 +68,75 @@ Configure the database as a triplestore.
       sqlplus sys/Welcome1@ORCLPDB1 as sysdba \
       @/opt/jist2018-tutorial/scripts/setup.sql
 
-### SPARQL Endpoint (Fuseki)
+## SPARQL Endpoint (Fuseki)
 
 Download Oracle Support for Apache Jena and Fuseki (rdf_.._2018_09_25.zip) from [here](https://www.oracle.com/technetwork/database-options/spatialandgraph/downloads/index-156999.html), and extract it.
 
-    $ unzip rdf_.._2018_09_25.zip -d oracle-support
+    $ sudo apt-get install unzip
+    $ unzip rdf_.._2018_09_25.zip -d tools
 
 Set database connection information and run Fuseki.
 
-    $ cd oracle-support/fuseki
+    $ cd tools/fuseki
     $ vi config-oracle.ttl
     .. SERVICE_NAME=orclpdb1
     $ ./fuseki-server --config config-oracle.ttl --port 3030
 
-Open web browser and go to http://localhost:3030.
+Open web browser and go to http://<ip_address>:3030.
 
-### SQL Client (SQL Developer)
+## Graph Databases (PGX and Neo4j)
+
+Install JDK 8.
+
+    $ sudo apt install openjdk-8-jre-headless
+    $ sudo vim /etc/java-8-openjdk/accessibility.properties
+    #assistive_technologies=org.GNOME.Accessibility.AtkWrapper
+
+Install PGX.
+
+    $ unzip pgx-2.7.0-server.zip -d pgx
+    $ alias pgx=$HOME/pgx/pgx-2.7.0/bin/pgx
+    $ pgx --version
+    PGX Shell 2.7.0
+
+Install Neo4j.
+
+## Auto Start
+
+Create a script to launch necessary tools.
+
+`start.sh`
+
+    #!/bin/bash
+    
+    docker start oracle-rdf
+
+    cd ~/tools/fuseki/
+    ./fuseki-server --config config-oracle.ttl --port 3030 &
+
+Add this script as a service.
+
+    $ sudo vi /lib/systemd/system/jist.service
+
+`jist.service`
+
+    [Unit]
+    Description=jist
+
+    [Service]
+    Type=simple
+    ExecStart=/home/ubuntu/start.sh
+    Restart=always
+
+    [Install]
+    WantedBy=multi-user.target
+
+Enable auto start.
+
+    $ sudo systemctl enable jist
+
+
+## SQL Client (SQL Developer)
 
 Download SQL Developer from [here](https://www.oracle.com/technetwork/developer-tools/sql-developer/downloads/index.html).
 
@@ -82,3 +148,5 @@ Go to Connections tab and create a new database connection clicking "+" icon.
 * Service Name: orclpdb1
 
 Connect the database.
+
+![screen shot 2018-11-26 at 00 27 01](https://user-images.githubusercontent.com/4862919/48981170-8c954480-f115-11e8-93d5-173f2962f65a.jpg)
