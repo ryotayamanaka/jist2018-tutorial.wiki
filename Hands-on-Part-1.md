@@ -159,12 +159,18 @@ The URI of the subject is like below. rr:class also generates triples with rdf:t
         rr:class of:Airline ;
       ] ;
 
+    e.g.
+    <http://openflights.org/Airport/2334> rdf:type <http://openflights.org/Airport>
+
 Using "name" column value, triples with rdfs:label are also generated. Other data properties are also defined as well.
 
       rr:predicateObjectMap [
         rr:predicate rdfs:label ;
         rr:objectMap [ rr:column "name" ] ;
       ] ;
+
+    e.g.
+    <http://openflights.org/Airport/2334> rdfs:label "Osaka International Airport"
 
 For Route resources, a view RouteView is defined to add PRIMARY_EQUIPMENT column.
 
@@ -190,6 +196,9 @@ Here, route table and airline table are joined with airline_id columns, and an o
           rr:joinCondition [ rr:child "airline_id"; rr:parent "airline_id" ]
         ]
       ] ;
+
+    e.g.
+    <http://openflights.org/Route/2B_MRV_ASF> of:airline <http://openflights.org/Airline/410>
 
 ## RDF View
 
