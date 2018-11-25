@@ -147,7 +147,7 @@ Enable auto start.
 Download SQL Developer from [here](https://www.oracle.com/technetwork/developer-tools/sql-developer/downloads/index.html).
 
 Go to Connections tab and create a new database connection clicking "+" icon.
-* Connection Name: jist2018
+* Connection Name: rdfuser
 * Username: rdfuser
 * Hostname: <ip_address>
 * Port: 1521
