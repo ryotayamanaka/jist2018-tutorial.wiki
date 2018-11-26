@@ -59,9 +59,6 @@ Launch PGX.
 Load data.
 
     pgx> G = session.readGraphWithProperties("openflights.pgx.json")
-    "openflights.pgx.nodes" has been created.
-    "openflights.pgx.edges" has been created.
-    "openflights.pgx.json" has been created.
 
 Query
 
