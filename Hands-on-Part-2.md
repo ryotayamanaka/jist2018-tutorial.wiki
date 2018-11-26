@@ -17,6 +17,12 @@ The RDF dataset generated in Part 1 can be converted to the following property g
 
 ![screen shot 2018-11-25 at 21 22 40](https://user-images.githubusercontent.com/4862919/48979029-45e52180-f0f8-11e8-86b1-a1bf6b8585e3.jpg)
 
+
+
+## Possible Mapping Method
+
+**No standard Table-PG mapping yet!**
+
 [G2GML](https://github.com/g2gml/about/wiki) is a method to define mapping from RDF graph to property graph.
 
 `openflights.g2g`
