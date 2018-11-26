@@ -1,13 +1,13 @@
 [[Home]] >
 
-Databases storing property graph model data is known as "graph databases", one of no-sql database management systems.
+Databases storing property graph model data is known as "graph databases",
+one of no-sql database management systems. Graph databases are getting
+more popular, while there's no standards in query language, data format,
+and mapping definition.
 
 * [Triplestores & Graph Databases](https://docs.google.com/presentation/d/1FydWibVTeGOBdKB036EUIM9FgJkw2nrCOJ0JXuJbs5E/edit#slide=id.g3df7f73246_0_76)
-* [An overview of Graph database query languages](https://developer.ibm.com/dwblog/2017/overview-graph-database-query-languages/)
-* [The GQL Manifesto](https://gql.today/)
-* [Graph Queries and Algorithms e.g. Oracle Labs PGX](https://github.com/ryotayamanaka/pgx-training/blob/master/slides/oracle-labs-pgx_20180808_image.pdf)
 
-## Property Graph
+## Property Graph (PG)
 
 In property graph model, each node and edge can have a list of key-value pairs.
 
@@ -17,13 +17,123 @@ The RDF dataset generated in Part 1 can be converted to the following property g
 
 ![screen shot 2018-11-25 at 21 22 40](https://user-images.githubusercontent.com/4862919/48979029-45e52180-f0f8-11e8-86b1-a1bf6b8585e3.jpg)
 
+## Graph Queries
 
+**No standard query language yet!**
+
+* [An overview of Graph database query languages](https://developer.ibm.com/dwblog/2017/overview-graph-database-query-languages/)
+* [The GQL Manifesto](https://gql.today/)
+
+Some sample queries:
+
+    MATCH (src:airport { iata: 'NRT' }),(dst:airport { iata: 'AAX' }), p = shortestPath((src)-[:has_flight_to*]-(dst))
+    RETURN p
+
+10 airports connected to Narita.
+
+    MATCH p=(n1:airport{iata:"NRT"})-[r]-(n2) RETURN p LIMIT 10
+
+Shortest Path
+
+    CALL algo.betweenness.stream('airport','has_flight_to',{direction:'out'})
+    YIELD nodeId, centrality
+
+    MATCH (port:airport) WHERE id(port) = nodeId
+
+    RETURN port.name AS port,centrality
+    ORDER BY centrality DESC;
+
+## Graph Algorithms
+
+* [Graph Queries and Algorithms e.g. Oracle Labs PGX](https://github.com/ryotayamanaka/pgx-training/blob/master/slides/oracle-labs-pgx_20180808_image.pdf)
+
+Launch PGX.
+
+    $ pgx
+
+Load data.
+
+    pgx> G = session.readGraphWithProperties("openflights.pgx.json")
+    "openflights.pgx.nodes" has been created.
+    "openflights.pgx.edges" has been created.
+    "openflights.pgx.json" has been created.
+
+Query
+
+    pgx> G.queryPgql(" \
+           SELECT a1.name, a2.name, f.airline, f.plane \
+           WHERE (a1)-[f:has_flight_to]->(a2), a1.city='Osaka', f.country='Japan' \
+         ").print()
+
+
+## PG Data Format
+
+**No standard property graph data format yet!**
+
+GraphML, GraphSON, GML are often used for describing PG data.
+
+`GraphML`
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+        <key attr.name="number" attr.type="integer" for="node" id="number"/>
+        <key attr.name="label" attr.type="string" for="edge" id="label"/>
+        <graph edgedefault="directed">
+            <node id="1">
+                <data key="number">2</data>
+            </node>
+            <node id="2">
+                <data key="number">45</data>
+            </node>
+            <node id="3">
+                <data key="number">83</data>
+            </node>
+            <edge target="2" source="1">
+                <data key="label">this graph</data>
+            </edge>
+            <edge source="3" target="2">
+                <data key="label">forms a</data>
+            </edge>
+            <edge target="1" source="3">
+                <data key="label">triangle</data>
+            </edge>
+        </graph>
+    </graphml>
+
+`GraphSON`
+
+    {
+      "nodes":[
+        {"_id":101, "_label":"person", "name":"Barack Obama", "country":"United States"}
+      , {"_id":101, "_label":"person", "name":"Shinzo Abe", "country":"United States"}
+      ],
+      "edges":[
+        {"_from":101, "_to":104, "_label":"admires", "score":20.0, "since":2015}
+      , {"_from":102, "_to":103, "_label":"collaborates", "since":2010}
+      ]
+    }
+
+[PG](https://github.com/g2gml/about/wiki/PG-Format) is a new format we are proposing.
+
+`PG`
+
+    # NODES
+    101  :person  name:"Barack Obama"  country:"United States"
+    102  :person  name:"Shinzo Abe"  country:Japan
+
+    # EDGES
+    101  104  :admires  score:20.0  since:2015
+    102  103  :collaborates  since:2010
 
 ## Possible Mapping Method
 
-**No standard Table-PG mapping yet!**
+**No standard Table-PG / RDF-PG mapping yet!**
 
-[G2GML](https://github.com/g2gml/about/wiki) is a method to define mapping from RDF graph to property graph.
+* [Oracle, Property Graph Views on an RDF Graph](https://docs.oracle.com/en/database/oracle/oracle-database/18/spgdg/using-property-graphs-oracle-database.html#GUID-24C684A5-8A18-45F3-9F0D-A8F7CCF964BE)
+* [Create custom graph view over your RDF data](http://graphdb.ontotext.com/free/devhub/custom-graph-views.html#)
+
+[G2GML](https://github.com/g2gml/g2g) is a method to define
+mapping from RDF graph to property graph.
 
 `openflights.g2g`
 
@@ -59,40 +169,10 @@ Using the mapping above, create property graph format data.
     "http://openflights.org/Airport/3393"   "http://openflights.org/Airport/3394"   :has_flight_to  airline:Huaxia  country:China   plane:"Canadair Regional Jet 200"
     ..
 
+Generate Neo4j format data.
 
-## Graph Queries
+    pg2neo output/openflights/openflights.pg output/openflights/openflights
 
 Generate PGX format data.
 
     $ pg2pgx output/openflights.pg output/openflights/openflights
-
-Launch PGX.
-
-    $ pgx
-
-Load data.
-
-    pgx> G = session.readGraphWithProperties("openflights.pgx.json")
-    "openflights.pgx.nodes" has been created.
-    "openflights.pgx.edges" has been created.
-    "openflights.pgx.json" has been created.
-
-Query
-
-    pgx> G.queryPgql(" \
-           SELECT a1.name, a2.name, f.airline, f.plane \
-           WHERE (a1)-[f:has_flight_to]->(a2), a1.city='Osaka', f.country='Japan' \
-         ").print()
-
-
-## Graph Algorithms
-
-pagerank
-
-
-query
-
-
-## Visualization
-
-    pg2neo output/openflights/openflights.pg output/openflights/openflights
