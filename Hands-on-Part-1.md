@@ -1,39 +1,5 @@
 [[Home]] >
 
-## IP Address
-
-1. 54.199.206.88
-1. 52.197.207.42
-1. 54.238.219.229
-1. 18.179.23.253
-1. 54.249.51.252
-1. 3.112.1.176
-1. 13.231.121.60
-1. 18.179.16.244
-1. 3.112.37.102
-1. 54.250.228.252
-1. 13.113.159.215
-1. 13.112.52.73
-1. 52.194.252.239
-1. 52.192.229.25
-
-## SQL Client (SQL Developer)
-
-Download SQL Developer from [here](https://www.oracle.com/technetwork/developer-tools/sql-developer/downloads/index.html).
-
-If you are Windows 64-bit user, please download "Windows 64-bit with JDK 8 included". If you are Mac or Linux user, please make sure that JDK 8 is installed.
-
-Go to Connections tab and create a new database connection clicking "+" icon.
-* Connection Name: rdfuser
-* Username: rdfuser
-* Hostname: <ip_address>
-* Port: 1521
-* Service Name: orclpdb1
-
-Connect the database.
-
-![screen shot 2018-11-26 at 00 27 01](https://user-images.githubusercontent.com/4862919/48981170-8c954480-f115-11e8-93d5-173f2962f65a.jpg)
-
 ## Overview
 
 The typical workflow to build SPARQL endpoint from existing table format 
