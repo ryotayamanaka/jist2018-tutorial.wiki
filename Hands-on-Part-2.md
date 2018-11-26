@@ -1,4 +1,11 @@
-[[Home]] >>
+[[Home]] >
+
+Databases storing property graph model data is known as "graph databases", one of no-sql database management systems.
+
+* [Triplestores & Graph Databases](https://docs.google.com/presentation/d/1FydWibVTeGOBdKB036EUIM9FgJkw2nrCOJ0JXuJbs5E/edit#slide=id.g3df7f73246_0_76)
+* [An overview of Graph database query languages](https://developer.ibm.com/dwblog/2017/overview-graph-database-query-languages/)
+* [The GQL Manifesto](https://gql.today/)
+* [Graph Queries and Algorithms e.g. Oracle Labs PGX](https://github.com/ryotayamanaka/pgx-training/blob/master/slides/oracle-labs-pgx_20180808_image.pdf)
 
 ## Property Graph
 
