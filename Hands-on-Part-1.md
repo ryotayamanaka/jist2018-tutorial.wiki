@@ -6,16 +6,16 @@ The typical workflow to build SPARQL endpoint from existing table format
 datasets is as below.
 
     Table Data
-     |               [R2RML mapping]
+     |                1. R2RML mapping
     RDF Data
-     |               [load (or using RDF View)]
+     |                2. load (or use RDF View)
     Triplestore
-     |               [run inference rules]
+     |                3. run inference rules
     Enriched Dataset
-     |               [deploy]
+     |                4. deploy
     SPARQL Endpoint
 
-In this tutorial, key methods are explained in the following order.
+In this tutorial, the key concepts are explained in the following order.
 
 * SPARQL Endpoint
 * Inference rules
@@ -26,9 +26,10 @@ In this tutorial, key methods are explained in the following order.
 
 Download a sample RDF data file from [here](http://icgc.link/repository/others/openflights.nt.zip).
 This dataset is about airports and airline routes between the airports,
-and the original data is from [openflights.org](https://openflights.org/data.html).
+and its original data (csv format) is available from [openflights.org](https://openflights.org/data.html)
+under Open Data License ([details](https://openflights.org/data.html#license)).
 
-The data schema is like this drawing.
+The data schema is like the drawing below.
 
 ![screen shot 2018-11-26 at 01 51 51](https://user-images.githubusercontent.com/4862919/48981842-e437ae00-f11d-11e8-957b-dd4813f03b40.jpg)
 
@@ -137,11 +138,11 @@ Using the new predicate, we can find the relationship between source airports an
 
 ## R2RML Mapping
 
-[R2RML](https://www.w3.org/TR/r2rml/) is a W3C standard to define mappings to generate RDF data from table format data in relational databases.
+[R2RML](https://www.w3.org/TR/r2rml/) is a W3C standard language to define mappings for creating RDF views against table format data particularly in relational databases.
 
 ![screen shot 2018-11-22 at 18 19 39](https://user-images.githubusercontent.com/4862919/48893228-34471400-ee83-11e8-8ba3-b687fb8a2df0.jpg)
 
-The dataset is already loaded into relational database. Let's check the tables.
+Here, the dataset is already loaded into Oracle database as normal tables. Let's check the tables.
 
 * Open SQL Developer
 * Connections > rdfuser > Tables
@@ -248,3 +249,7 @@ Try the same SPARQL query as before.
     LIMIT 1000
 
 This SPARQL query is converted to SQL(s) and executed against relational tables.
+
+## Change Logs
+
+* 2018-12-23: Included the sample RDF file into this repository and specified its license.
