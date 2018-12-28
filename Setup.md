@@ -51,20 +51,20 @@ Build docker image (needs 4GB memory) for Oracle Database.
 Launch Oracle Database on a docker container.
 
     $ cd
-    $ docker run --name oracle-rdf \
+    $ docker run --name oracle \
       -p 1521:1521 -e ORACLE_PWD=Welcome1 \
-      -v $PWD/jist2018-tutorial:/opt/jist2018-tutorial \
-      oracle/database:12.2.0.1-ee
+      -v /home/ubuntu:/host_home \
+      oracle/database:18.3.0-ee
 
 Ctl+C to exit and start it again.
 
-    $ docker start oracle-rdf
+    $ docker start oracle
 
 Configure the database as a triplestore.
 
-    $ docker exec -it oracle-rdf \
+    $ docker exec -it oracle \
       sqlplus sys/Welcome1@ORCLPDB1 as sysdba \
-      @/opt/jist2018-tutorial/scripts/setup.sql
+      @/host_home/jist2018-tutorial/scripts/setup.sql
 
 ## SPARQL Endpoint (Fuseki)
 
@@ -73,29 +73,29 @@ Download Oracle Support for Apache Jena and Fuseki (rdf_.._2018_09_25.zip) from 
     $ sudo apt-get install unzip
     $ unzip rdf_.._2018_09_25.zip -d tools
 
+Install JDK 8.
+
+    $ sudo apt install openjdk-8-jre-headless
+    $ sudo vim /etc/java-8-openjdk/accessibility.properties
+    #assistive_technologies=org.GNOME.Accessibility.AtkWrapper
+
 Set database connection information and run Fuseki.
 
     $ cd tools/fuseki
-
-    $ vi run/shiro.ini
-    #/$/** = localhostFilter
-    /$/server = anon
-    $/** = localhostFilter
     
     $ vi config-oracle.ttl
     .. SERVICE_NAME=orclpdb1
 
     $ ./fuseki-server --config config-oracle.ttl --port 3030
 
+    $ vi run/shiro.ini
+    #/$/** = localhostFilter
+    /$/server = anon
+    $/** = localhostFilter
+
 Open web browser and go to http://<ip_address>:3030.
 
 ## Graph Databases (PGX and Neo4j)
-
-Install JDK 8.
-
-    $ sudo apt install openjdk-8-jre-headless
-    $ sudo vim /etc/java-8-openjdk/accessibility.properties
-    #assistive_technologies=org.GNOME.Accessibility.AtkWrapper
 
 Install PGX.
 
