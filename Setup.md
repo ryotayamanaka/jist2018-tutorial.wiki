@@ -46,7 +46,7 @@ Download Oracle Database (linuxx64_12201_database.zip) from [here](https://www.o
 Build docker image (needs 4GB memory) for Oracle Database.
 
     $ cd ~/oracle/docker-images/OracleDatabase/SingleInstance/dockerfiles/
-    $ bash buildDockerImage.sh -v 12.2.0.1 -e
+    $ bash buildDockerImage.sh -v 18.3.0 -e
 
 Launch Oracle Database on a docker container.
 
@@ -63,7 +63,7 @@ Ctl+C to exit and start it again.
 Configure the database as a triplestore.
 
     $ docker exec -it oracle \
-      sqlplus sys/Welcome1@ORCLPDB1 as sysdba \
+      sqlplus system/Welcome1@ORCLPDB1 \
       @/host_home/jist2018-tutorial/scripts/setup.sql
 
 ## SPARQL Endpoint (Fuseki)
