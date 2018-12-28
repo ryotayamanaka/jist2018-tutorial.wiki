@@ -123,6 +123,7 @@ Create a script to launch necessary tools.
 
 Add this script as a service.
 
+    $ chmod +x start.sh
     $ sudo vi /lib/systemd/system/jist.service
 
 `jist.service`
