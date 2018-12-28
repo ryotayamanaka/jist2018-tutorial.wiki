@@ -119,7 +119,7 @@ Create a script to launch necessary tools.
     sleep 120
 
     cd ~/tools/fuseki/
-    ./fuseki-server --config config-oracle.ttl --port 3030 &
+    sh fuseki-server --config config-oracle.ttl --port 3030 &
 
 Add this script as a service.
 
