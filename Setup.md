@@ -14,7 +14,7 @@ Add the OS user to docker group and login again to the console.
 
 Install docker via apt.
 
-    $ sudo apt-get update
+    $ sudo apt update
     $ sudo apt install docker.io
     $ sudo systemctl start docker
     $ docker --version
