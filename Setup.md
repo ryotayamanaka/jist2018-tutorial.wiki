@@ -86,7 +86,7 @@ Set database connection information and run Fuseki.
     $ vi config-oracle.ttl
     .. SERVICE_NAME=orclpdb1
 
-    $ ./fuseki-server --config config-oracle.ttl --port 3030
+    $ sh fuseki-server --config config-oracle.ttl --port 3030
 
     $ vi run/shiro.ini
     #/$/** = localhostFilter
