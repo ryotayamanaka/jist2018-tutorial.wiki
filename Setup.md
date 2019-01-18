@@ -53,7 +53,7 @@ Launch Oracle Database on a docker container.
     $ cd
     $ docker run --name oracle \
       -p 1521:1521 -e ORACLE_PWD=Welcome1 \
-      -v $HOME:/host_home \
+      -v $HOME:/host-home \
       oracle/database:18.3.0-ee
 
 Ctl+C to exit and start it again.
@@ -64,7 +64,7 @@ Configure the database as a triplestore.
 
     $ docker exec -it oracle \
       sqlplus system/Welcome1@ORCLPDB1 \
-      @/host_home/jist2018-tutorial/scripts/setup.sql
+      @/host-home/jist2018-tutorial/scripts/setup.sql
 
 ## SPARQL Endpoint (Fuseki)
 
