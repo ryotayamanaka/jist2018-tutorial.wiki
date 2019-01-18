@@ -53,7 +53,7 @@ Launch Oracle Database on a docker container.
     $ cd
     $ docker run --name oracle \
       -p 1521:1521 -e ORACLE_PWD=Welcome1 \
-      -v /home/ubuntu:/host_home \
+      -v $HOME:/host_home \
       oracle/database:18.3.0-ee
 
 Ctl+C to exit and start it again.
