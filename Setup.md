@@ -38,10 +38,10 @@ Get Dockerfile for building images for Oracle products.
     $ cd oracle
     $ git clone https://github.com/oracle/docker-images.git
 
-Download Oracle Database (linuxx64_12201_database.zip) from [here](https://www.oracle.com/technetwork/database/enterprise-edition/downloads/index.html), and put it in this directory.
+Download Oracle Database 18.3.0 from [here](https://www.oracle.com/technetwork/database/enterprise-edition/downloads/index.html), and put it in this directory.
 
-    $ mv linuxx64_12201_database.zip \
-      ~/oracle/docker-images/OracleDatabase/SingleInstance/dockerfiles/12.2.0.1/
+    $ mv LINUX.X64_180000_db_home.zip \
+      ~/oracle/docker-images/OracleDatabase/SingleInstance/dockerfiles/18.3.0/
 
 Build docker image (needs 4GB memory) for Oracle Database.
 
