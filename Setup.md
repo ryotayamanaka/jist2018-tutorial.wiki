@@ -87,11 +87,15 @@ Set database connection information and run Fuseki.
     .. SERVICE_NAME=orclpdb1
 
     $ sh fuseki-server --config config-oracle.ttl --port 3030
+    .. Started .. on port 3030
+    (ctl+C to quit)
 
     $ vi run/shiro.ini
     #/$/** = localhostFilter
     /$/server = anon
     $/** = localhostFilter
+    
+    $ sh fuseki-server --config config-oracle.ttl --port 3030
 
 Open web browser and go to http://<ip_address>:3030.
 
