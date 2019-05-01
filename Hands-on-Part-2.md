@@ -145,11 +145,13 @@ GraphML, GraphSON, GML are often used for describing PG data.
 
 **No standard Table-PG / RDF-PG mapping yet!**
 
+cf.
+
 * [Oracle, Property Graph Views on an RDF Graph](https://docs.oracle.com/en/database/oracle/oracle-database/18/spgdg/using-property-graphs-oracle-database.html#GUID-24C684A5-8A18-45F3-9F0D-A8F7CCF964BE)
 * [Create custom graph view over your RDF data](http://graphdb.ontotext.com/free/devhub/custom-graph-views.html#)
 
 [G2GML](https://github.com/g2gml/g2g) is a method to define
-mapping from RDF graph to property graph.
+mapping from RDF graphs to property graphs ([details](https://g2gml.readthedocs.io/en/latest/contents/g2gml.html)).
 
 `openflights.g2g`
 
@@ -169,10 +171,11 @@ mapping from RDF graph to property graph.
         ?r of:airline [ rdfs:label ?al ; of:country ?c ] .
         ?r of:primary_equipment [ rdfs:label ?p ] .
 
-Using the mapping above, create property graph format data.
+According to the mapping above, create property graph format data using `g2g` command ([details](https://g2gml.readthedocs.io/en/latest/contents/g2g-mapper.html)).
 
     $ cd ~/work/jist2018-tutorial
-    $ g2g scripts/g2gml/openflights.g2g output/openflights.nt -o output/openflights
+    $ alias g2g='docker run --rm -v $PWD:/work g2gml/g2g:0.3.3 g2g'
+    $ g2g scripts/g2gml/openflights.g2g output/openflights.nt -o output/
 
 `openflights.pg`
 
@@ -185,10 +188,14 @@ Using the mapping above, create property graph format data.
     "http://openflights.org/Airport/3393"   "http://openflights.org/Airport/3394"   :has_flight_to  airline:Huaxia  country:China   plane:"Canadair Regional Jet 200"
     ..
 
+`.pg` files can be converted into Neo4j or PGX loading file format ([details](https://g2gml.readthedocs.io/en/latest/contents/pg-converters.html)).
+
 Generate Neo4j format data.
 
-    pg2neo output/openflights/openflights.pg output/openflights/openflights
+    $ alias pg2neo='docker run --rm -v $PWD:/work g2gml/pg:0.3.4 pg2neo'
+    $ pg2neo output/openflights.pg -o output/
 
 Generate PGX format data.
 
-    $ pg2pgx output/openflights.pg output/openflights/openflights
+    $ alias pg2pgx='docker run --rm -v $PWD:/work g2gml/pg:0.3.4 pg2pgx'
+    $ pg2pgx output/openflights.pg -o output/
