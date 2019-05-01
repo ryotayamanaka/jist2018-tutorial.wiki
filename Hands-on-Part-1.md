@@ -17,10 +17,14 @@ datasets is as below.
 
 In this tutorial, the key concepts are explained in the following order.
 
-* SPARQL Endpoint
-* Inference rules
-* R2RML Mapping
-* RDF View
+* How to use Endpoint with existing RDF data
+  * SPARQL Endpoint
+  * Inference rules
+
+* How to generate RDF data from table data
+  * Table Data
+  * R2RML Mapping
+  * RDF View
 
 ## SPARQL Endpoint
 
