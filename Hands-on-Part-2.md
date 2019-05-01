@@ -62,25 +62,25 @@ Load data.
 
 Query
 
-    G.queryPgql(" \
-      SELECT DISTINCT a1.name, a2.name \
-      WHERE (a1 WITH name != '')-[has_flight_to]-(a2 WITH name != '') \
-    ").print(10)
+    G.queryPgql("""
+      SELECT DISTINCT a1.name, a2.name
+      WHERE (a1 WITH name != '')-[has_flight_to]-(a2 WITH name != '')
+    """).print(10)
 
 Airport in Osaka
 
-    pgx> G.queryPgql(" \
-           SELECT a1.name, a2.name, f.airline, f.plane \
-           WHERE (a1)-[f:has_flight_to]->(a2), a1.city='Osaka', f.country='Japan' \
-         ").print()
+    pgx> G.queryPgql("""
+           SELECT a1.name, a2.name, f.airline, f.plane
+           WHERE (a1)-[f:has_flight_to]->(a2), a1.city='Osaka', f.country='Japan'
+         """).print()
 
 Betweenness centrality
 
     pgx> analyst.vertexBetweennessCentrality(G)
-    pgx> G.queryPgql(" \
-      SELECT n.name, n.betweenness \
-      WHERE (n WITH name != '') ORDER BY n.betweenness DESC \
-    ").getResults()
+    pgx> G.queryPgql("""
+           SELECT n.name, n.betweenness
+           WHERE (n WITH name != '') ORDER BY n.betweenness DESC
+         """).getResults()
 
 ## PG Data Format
 
