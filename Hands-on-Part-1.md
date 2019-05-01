@@ -18,13 +18,13 @@ datasets is as below.
 In this tutorial, the key concepts are explained in the following order.
 
 * How to use Endpoint with existing RDF data
-  * SPARQL Endpoint
-  * Inference rules
+  * [SPARQL Endpoint](#sparql-endpoint)
+  * [Inference rules](#inference_rules)
 
 * How to generate RDF data from table data
-  * Table Data
-  * R2RML Mapping
-  * RDF View
+  * [Table Data](#table-data)
+  * [R2RML Mapping](#r2rml-mapping)
+  * [RDF View](#rdf-view)
 
 ## SPARQL Endpoint
 
