@@ -22,34 +22,6 @@ In this tutorial, the key concepts are explained in the following order.
 * R2RML Mapping
 * RDF View
 
-## Table Data
-
-Download the datasets (4 files) from [here](https://openflights.org/data.html) and put them into `/input` directory.
-
-    $ cd ~/jist2018-tutorial
-    $ ls input/
-    airlines.dat  airports.dat  planes.dat  routes.dat
-
-Create tables.
-
-    $ docker exec oracle sqlplus rdfuser/rdfuser@orclpdb1 \
-      @/opt/jist2018-tutorial/scripts/load/create_tables.sql
-
-Load data into the tables.
-
-    $ docker exec oracle sqlldr rdfuser/rdfuser@orclpdb1 \
-      /opt/jist2018-tutorial/scripts/load/airports.ctl \
-      /opt/jist2018-tutorial/log/airports.log
-    $ docker exec oracle sqlldr rdfuser/rdfuser@orclpdb1 \
-      /opt/jist2018-tutorial/scripts/load/airlines.ctl \
-      /opt/jist2018-tutorial/log/airlines.log
-    $ docker exec oracle sqlldr rdfuser/rdfuser@orclpdb1 \
-      /opt/jist2018-tutorial/scripts/load/routes.ctl \
-      /opt/jist2018-tutorial/log/routes.log
-    $ docker exec oracle sqlldr rdfuser/rdfuser@orclpdb1 \
-      /opt/jist2018-tutorial/scripts/load/planes.ctl \
-      /opt/jist2018-tutorial/log/planes.log
-
 ## SPARQL Endpoint
 
 Download a sample RDF data file from [here](http://icgc.link/repository/others/openflights.nt.zip).
@@ -163,6 +135,34 @@ Using the new predicate, we can find the relationship between source airports an
     . ?d rdfs:label ?da
     }
     LIMIT 1000
+
+## Table Data
+
+Download the datasets (4 files) from [here](https://openflights.org/data.html) and put them into `/input` directory.
+
+    $ cd ~/jist2018-tutorial
+    $ ls input/
+    airlines.dat  airports.dat  planes.dat  routes.dat
+
+Create tables.
+
+    $ docker exec oracle sqlplus rdfuser/rdfuser@orclpdb1 \
+      @/opt/jist2018-tutorial/scripts/load/create_tables.sql
+
+Load data into the tables.
+
+    $ docker exec oracle sqlldr rdfuser/rdfuser@orclpdb1 \
+      /opt/jist2018-tutorial/scripts/load/airports.ctl \
+      /opt/jist2018-tutorial/log/airports.log
+    $ docker exec oracle sqlldr rdfuser/rdfuser@orclpdb1 \
+      /opt/jist2018-tutorial/scripts/load/airlines.ctl \
+      /opt/jist2018-tutorial/log/airlines.log
+    $ docker exec oracle sqlldr rdfuser/rdfuser@orclpdb1 \
+      /opt/jist2018-tutorial/scripts/load/routes.ctl \
+      /opt/jist2018-tutorial/log/routes.log
+    $ docker exec oracle sqlldr rdfuser/rdfuser@orclpdb1 \
+      /opt/jist2018-tutorial/scripts/load/planes.ctl \
+      /opt/jist2018-tutorial/log/planes.log
 
 ## R2RML Mapping
 
