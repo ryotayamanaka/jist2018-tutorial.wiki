@@ -285,3 +285,4 @@ This SPARQL query is converted to SQL(s) and executed against relational tables.
 ## Change Logs
 
 * 2018-12-23: Included the sample RDF file into this repository and specified its license.
+* 2019-05-01: Added "Table Data" section to describe how to load the CSV data to database.
