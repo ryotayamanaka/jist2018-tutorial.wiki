@@ -138,8 +138,8 @@ GraphML, GraphSON, GML are often used for describing PG data.
     102  :person  name:"Shinzo Abe"  country:Japan
 
     # EDGES
-    101  104  :admires  score:20.0  since:2015
-    102  103  :collaborates  since:2010
+    101  ->  104  :admires  score:20.0  since:2015
+    102  ->  103  :collaborates  since:2010
 
 ## Possible Mapping Method
 
@@ -182,11 +182,11 @@ According to the mapping above, create property graph format data using `g2g` co
     "http://openflights.org/Airport/1926"	:airport	name:"Owen Roberts International Airport"	iata:GCM	city:Georgetown
     "http://openflights.org/Airport/18"	:airport	name:"Reykjavik Airport"	iata:RKV	city:Reykjavik
     "http://openflights.org/Airport/9889"	:airport	name:"Melangguane Airport"	iata:MNA	city:Melonguane
-    ..
-    "http://openflights.org/Airport/3395"   "http://openflights.org/Airport/3392"   :has_flight_to  airline:"Shenzhen Airlines"     country:China   plane:"Airbus A319"
-    "http://openflights.org/Airport/2064"   "http://openflights.org/Airport/2061"   :has_flight_to  airline:"Saudi Arabian Airlines"        country:"Saudi Arabia"  plane:"Airbus A320"
-    "http://openflights.org/Airport/3393"   "http://openflights.org/Airport/3394"   :has_flight_to  airline:Huaxia  country:China   plane:"Canadair Regional Jet 200"
-    ..
+    ...
+    "http://openflights.org/Airport/3395"  ->  "http://openflights.org/Airport/3392"  :has_flight_to  airline:"Shenzhen Airlines"  country:China  plane:"Airbus A319"
+    "http://openflights.org/Airport/2064"  ->  "http://openflights.org/Airport/2061"  :has_flight_to  airline:"Saudi Arabian Airlines"  country:"Saudi Arabia"  plane:"Airbus A320"
+    "http://openflights.org/Airport/3393"  ->  "http://openflights.org/Airport/3394"  :has_flight_to  airline:Huaxia  country:China  plane:"Canadair Regional Jet 200"
+    ...
 
 `.pg` files can be converted into Neo4j or PGX loading file format ([details](https://g2gml.readthedocs.io/en/latest/contents/pg-converters.html)).
 
