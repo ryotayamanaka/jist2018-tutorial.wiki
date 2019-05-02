@@ -202,4 +202,4 @@ Generate PGX format data.
 
 ## Change Logs
 
-* 2019-05-01: Updated g2g / pg versions (to 0.3.3 / 0.3.4) and modified .pg file accordingly.
+* 2019-05-01: Updated g2g / pg versions (to 0.3.3 / 0.3.4) and modified .pg format accordingly.
