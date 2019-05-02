@@ -199,3 +199,7 @@ Generate PGX format data.
 
     $ alias pg2pgx='docker run --rm -v $PWD:/work g2gml/pg:0.3.4 pg2pgx'
     $ pg2pgx output/openflights.pg -o output/
+
+## Change Logs
+
+* 2019-05-01: Updated g2g / pg versions (to 0.3.3 / 0.3.4) and modified .pg file accordingly.
