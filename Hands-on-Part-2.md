@@ -24,10 +24,7 @@ The RDF dataset generated in Part 1 can be converted to the following property g
 * [An overview of Graph database query languages](https://developer.ibm.com/dwblog/2017/overview-graph-database-query-languages/)
 * [The GQL Manifesto](https://gql.today/)
 
-Try Neo4j:
-
-* http://3.112.20.175:7474/browser/
-* neo4j/password
+Try Neo4j on [this server]() (not available anymore):
 
 Some sample queries:
 
